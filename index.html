@@ -7,7 +7,7 @@
 <meta name="description" content="Fitrisa Y Mardjais Djoyo — ICT &amp; Telecommunications Infrastructure Professional. Fiber optic installation, OLT configuration, network troubleshooting, and infrastructure leadership.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0A131A;
@@ -22,9 +22,9 @@
     --text:#E9F1F4;
     --text-dim:#93A8B1;
     --text-faint:#516670;
-    --font-display:'Space Grotesk',sans-serif;
-    --font-body:'Inter',sans-serif;
-    --font-mono:'JetBrains Mono',monospace;
+    --font-display:'Archivo',sans-serif;
+    --font-body:'IBM Plex Sans',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -131,6 +131,28 @@
   .btn.primary:hover{background:#3fd9bd;text-decoration:none;}
   .btn.ghost:hover{border-color:var(--fiber);color:var(--fiber);text-decoration:none;}
 
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:clamp(36px,6vw,72px);align-items:center;}
+  .hero-text{min-width:0;}
+  .hero-photo{position:relative;max-width:340px;justify-self:end;isolation:isolate;}
+  .hero-photo::before{
+    content:"";position:absolute;inset:9% -8% -8% 14%;z-index:-1;border:1px solid var(--fiber-dim);
+    background:linear-gradient(135deg,rgba(77,239,209,.12),rgba(245,166,35,.04));
+    transform:rotate(4deg);
+  }
+  .photo-frame{position:relative;border-radius:4px 28px 4px 28px;overflow:hidden;border:1px solid var(--border);
+    box-shadow:0 0 0 1px rgba(77,239,209,0.08),0 30px 70px -24px rgba(0,0,0,0.78);}
+  .photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 55%,rgba(10,19,26,.48));}
+  .photo-frame img{display:block;width:100%;height:auto;aspect-ratio:6/7;object-fit:cover;object-position:center 28%;filter:saturate(.88) contrast(1.06);}
+  .photo-tag{position:absolute;left:14px;bottom:14px;z-index:1;display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;color:var(--text);
+    background:rgba(10,19,26,.78);backdrop-filter:blur(8px);border:1px solid var(--border);padding:6px 10px;}
+  .photo-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 6px var(--signal);animation:blink 1.8s ease-in-out infinite;}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-photo{grid-row:1;max-width:250px;justify-self:center;margin-bottom:8px;}
+  }
+
   /* ---------- SECTION SHELL ---------- */
   section{padding:64px 0;border-bottom:1px solid var(--border);}
   .sec-head{margin-bottom:34px;}
@@ -229,16 +251,25 @@
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
   .reveal.in{opacity:1;transform:translateY(0);}
 
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+
   /* ---------- PRINT ---------- */
   @media print{
     body{background:#fff;color:#111;background-image:none;}
-    .nav, .hero-net, .status .dot{display:none !important;}
+    .nav, .hero-net, .status .dot, .photo-tag{display:none !important;}
     .nav{position:static;}
     section{border-bottom:1px solid #ddd;padding:24px 0;}
     .job::before{border-color:#333;}
     a{color:#111;text-decoration:underline;}
     .chip,.card,.contact-card,.status{border-color:#ccc;background:#fafafa;color:#111;}
     .btn{display:none;}
+    .hero-grid{grid-template-columns:1fr 180px;gap:28px;}
+    .hero-photo{display:block;max-width:180px;}
+    .hero-photo::before{display:none;}
   }
 </style>
 </head>
@@ -253,7 +284,7 @@
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
-    <button class="nav-print" onclick="window.print()">Print / Save PDF</button>
+    <button class="nav-print" type="button" onclick="window.print()" aria-label="Print résumé or save it as a PDF">Print / Save PDF</button>
   </div>
 </nav>
 
@@ -277,13 +308,23 @@
     <circle class="node pulse" cx="130" cy="340" r="4"></circle>
   </svg>
   <div class="wrap">
-    <div class="eyebrow">ICT &amp; Telecommunications Infrastructure</div>
-    <h1 class="name">Fitrisa Y<br>Mardjais Djoyo</h1>
-    <p class="role-line">Field-tested across QA/QC, BTS, maintenance, OLT and infrastructure leadership on major national fiber projects — now leading ICT operations on-site.</p>
-    <div class="status"><span class="dot"></span>Currently: <b>Team Leader On-Site, ICT &amp; Infrastructure</b> @ Sampoerna Kayoe · since Jan 2026</div>
-    <div class="hero-cta">
-      <a href="#experience" class="btn primary">View experience</a>
-      <a href="#contact" class="btn ghost">Get in touch</a>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">ICT &amp; Telecommunications Infrastructure</div>
+        <h1 class="name">Fitrisa Y<br>Mardjais Djoyo</h1>
+        <p class="role-line">Field-tested across QA/QC, BTS, maintenance, OLT and infrastructure leadership on major national fiber projects — now leading ICT operations on-site.</p>
+        <div class="status"><span class="dot"></span>Currently: <b>Team Leader On-Site, ICT &amp; Infrastructure</b> @ Sampoerna Kayoe · since Jan 2026</div>
+        <div class="hero-cta">
+          <a href="#experience" class="btn primary">View experience</a>
+          <a href="#contact" class="btn ghost">Get in touch</a>
+        </div>
+      </div>
+      <figure class="hero-photo" aria-label="Portrait of Fitrisa Y Mardjais Djoyo">
+        <div class="photo-frame">
+          <img src="assets/fitrisa-djoyo.jpg" alt="Fitrisa Y Mardjais Djoyo" width="864" height="990" fetchpriority="high">
+          <figcaption class="photo-tag"><span class="dot"></span>Maluku, Indonesia</figcaption>
+        </div>
+      </figure>
     </div>
   </div>
 </header>
@@ -492,10 +533,14 @@
 
 <script>
   const items = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  items.forEach(el=>io.observe(el));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(el=>io.observe(el));
+  } else {
+    items.forEach(el=>el.classList.add('in'));
+  }
 </script>
 
 </body>

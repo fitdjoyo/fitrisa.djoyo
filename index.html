@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitrisa Y Mardjais Djoyo — ICT &amp; Telecommunications Infrastructure Professional</title>
+<meta name="description" content="Fitrisa Y Mardjais Djoyo — ICT &amp; Telecommunications Infrastructure Professional. Fiber optic installation, OLT configuration, network troubleshooting, and infrastructure leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A131A;
+    --bg-panel:#0F1E27;
+    --bg-panel-hi:#132530;
+    --border:#1C303A;
+    --grid:rgba(77,239,209,0.05);
+    --fiber:#4DEFD1;
+    --fiber-dim:rgba(77,239,209,0.35);
+    --signal:#F5A623;
+    --signal-dim:rgba(245,166,35,0.35);
+    --text:#E9F1F4;
+    --text-dim:#93A8B1;
+    --text-faint:#516670;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+
+  a{color:var(--fiber);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  :focus-visible{outline:2px solid var(--fiber);outline-offset:3px;}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  ::selection{background:var(--fiber-dim);color:var(--text);}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,19,26,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .nav-mark{
+    font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.08em;
+    color:var(--fiber);border:1px solid var(--border);border-radius:6px;
+    padding:5px 10px;
+  }
+  .nav-links{display:flex;gap:22px;align-items:center;}
+  .nav-links a{
+    font-family:var(--font-mono);font-size:0.78rem;color:var(--text-dim);
+    letter-spacing:0.04em;text-decoration:none;
+  }
+  .nav-links a:hover{color:var(--fiber);}
+  .nav-print{
+    font-family:var(--font-mono);font-size:0.75rem;
+    background:transparent;color:var(--text);border:1px solid var(--border);
+    padding:7px 12px;border-radius:6px;cursor:pointer;letter-spacing:0.04em;
+  }
+  .nav-print:hover{border-color:var(--fiber);color:var(--fiber);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:88px 0 70px;border-bottom:1px solid var(--border);}
+  .hero-net{position:absolute;top:-40px;right:-60px;width:440px;height:440px;opacity:0.55;pointer-events:none;}
+  @media (max-width:800px){ .hero-net{width:280px;height:280px;opacity:0.35;} }
+  .hero-net circle.node{fill:var(--fiber);}
+  .hero-net circle.node.amber{fill:var(--signal);}
+  .hero-net line{stroke:var(--fiber);stroke-width:1;opacity:0.25;}
+  .pulse{animation:pulseNode 3.2s ease-in-out infinite;}
+  .pulse.d2{animation-delay:0.6s;}
+  .pulse.d3{animation-delay:1.2s;}
+  .pulse.d4{animation-delay:1.8s;}
+  @keyframes pulseNode{
+    0%,100%{opacity:0.35;r:3;}
+    50%{opacity:1;r:5;}
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);font-size:0.8rem;color:var(--fiber);
+    letter-spacing:0.14em;text-transform:uppercase;margin-bottom:18px;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fiber);
+    box-shadow:0 0 8px var(--fiber);}
+
+  h1.name{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(2.3rem,5.4vw,4.2rem);letter-spacing:-0.01em;line-height:1.05;
+    max-width:720px;margin-bottom:14px;
+  }
+
+  .role-line{font-size:clamp(1rem,2vw,1.25rem);color:var(--text-dim);max-width:640px;margin-bottom:28px;}
+
+  .status{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--font-mono);font-size:0.82rem;color:var(--text-dim);
+    background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;
+    padding:10px 16px;margin-bottom:34px;
+  }
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);
+    box-shadow:0 0 8px var(--signal);animation:blink 1.8s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+  .status b{color:var(--text);font-weight:500;}
+
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);font-size:0.85rem;letter-spacing:0.02em;
+    padding:12px 20px;border-radius:8px;border:1px solid var(--border);
+    color:var(--text);transition:all .15s ease;
+  }
+  .btn.primary{background:var(--fiber);color:#052620;border-color:var(--fiber);font-weight:500;}
+  .btn.primary:hover{background:#3fd9bd;text-decoration:none;}
+  .btn.ghost:hover{border-color:var(--fiber);color:var(--fiber);text-decoration:none;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--border);}
+  .sec-head{margin-bottom:34px;}
+  .sec-label{font-family:var(--font-mono);font-size:0.78rem;color:var(--text-faint);
+    letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;}
+  .sec-title{font-family:var(--font-display);font-weight:600;font-size:clamp(1.4rem,2.6vw,1.9rem);}
+
+  .summary p{max-width:700px;color:var(--text-dim);font-size:1.02rem;}
+  .summary p b{color:var(--text);font-weight:500;}
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline{position:relative;padding-left:34px;}
+  .timeline::before{
+    content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--fiber),var(--border) 85%);
+  }
+  .timeline::after{
+    content:"";position:absolute;left:1px;width:12px;height:24px;
+    background:linear-gradient(var(--fiber),transparent);
+    filter:blur(3px);opacity:0.8;
+    animation:travel 4.5s linear infinite;
+  }
+  @keyframes travel{0%{top:0;}100%{top:calc(100% - 24px);}}
+  @media (prefers-reduced-motion:reduce){ .timeline::after{animation:none;display:none;} .status .dot{animation:none;} .pulse{animation:none;} }
+
+  .job{position:relative;padding-bottom:44px;}
+  .job:last-child{padding-bottom:4px;}
+  .job::before{
+    content:"";position:absolute;left:-34px;top:4px;width:14px;height:14px;
+    border-radius:50%;background:var(--bg);border:2px solid var(--fiber);
+  }
+  .job.active::before{border-color:var(--signal);box-shadow:0 0 0 4px rgba(245,166,35,0.15);}
+
+  .job-date{font-family:var(--font-mono);font-size:0.78rem;color:var(--fiber);letter-spacing:0.03em;margin-bottom:6px;}
+  .job.active .job-date{color:var(--signal);}
+  .job-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px;}
+  .job-title{font-family:var(--font-display);font-weight:600;font-size:1.15rem;}
+  .badge{font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.08em;color:var(--signal);
+    border:1px solid var(--signal-dim);border-radius:20px;padding:2px 9px;text-transform:uppercase;}
+  .job-org{color:var(--text-dim);font-size:0.92rem;margin-bottom:12px;}
+  .job ul{list-style:none;max-width:640px;}
+  .job li{position:relative;padding-left:18px;margin-bottom:7px;color:var(--text-dim);font-size:0.94rem;}
+  .job li::before{content:"—";position:absolute;left:0;color:var(--text-faint);}
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  @media (max-width:640px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-group h3{font-family:var(--font-mono);font-size:0.78rem;color:var(--text-faint);
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;}
+  .chip{
+    font-family:var(--font-mono);font-size:0.82rem;color:var(--text);
+    background:var(--bg-panel);border:1px solid var(--border);border-radius:7px;
+    padding:7px 12px;transition:border-color .15s ease, color .15s ease;
+  }
+  .chip:hover{border-color:var(--fiber);color:var(--fiber);}
+
+  /* ---------- CERTS + EDU + LANG ---------- */
+  .grid3{display:grid;grid-template-columns:1.1fr 1fr 0.8fr;gap:28px;}
+  @media (max-width:800px){ .grid3{grid-template-columns:1fr;} }
+  .card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:22px;}
+  .card h3{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-faint);
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;}
+  .cert-item{margin-bottom:16px;}
+  .cert-item:last-child{margin-bottom:0;}
+  .cert-item .t{font-weight:500;font-size:0.94rem;margin-bottom:2px;}
+  .cert-item .s{font-size:0.85rem;color:var(--text-dim);}
+  .edu-item .t{font-family:var(--font-display);font-weight:600;font-size:1.02rem;margin-bottom:4px;}
+  .edu-item .s{font-size:0.88rem;color:var(--text-dim);margin-bottom:2px;}
+  .edu-item .y{font-family:var(--font-mono);font-size:0.78rem;color:var(--fiber);}
+
+  .lang-item{margin-bottom:16px;}
+  .lang-item:last-child{margin-bottom:0;}
+  .lang-item .row{display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:6px;}
+  .lang-item .row span:last-child{color:var(--text-dim);font-family:var(--font-mono);font-size:0.75rem;}
+  .bars{display:flex;gap:4px;}
+  .bar{height:6px;flex:1;background:var(--border);border-radius:2px;overflow:hidden;}
+  .bar.on{background:var(--fiber);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:64px 0 40px;}
+  .contact-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:12px;}
+  .contact-sub{color:var(--text-dim);max-width:520px;margin-bottom:32px;}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:40px;}
+  .contact-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:18px;}
+  .contact-card .k{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-faint);
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;}
+  .contact-card .v{font-size:0.95rem;color:var(--text);word-break:break-word;}
+  .contact-card .v a{color:var(--fiber);}
+  .foot-status{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-faint);
+    border-top:1px solid var(--border);padding-top:20px;}
+  .foot-status .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fiber);
+    margin-right:8px;box-shadow:0 0 6px var(--fiber);}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff;color:#111;background-image:none;}
+    .nav, .hero-net, .status .dot{display:none !important;}
+    .nav{position:static;}
+    section{border-bottom:1px solid #ddd;padding:24px 0;}
+    .job::before{border-color:#333;}
+    a{color:#111;text-decoration:underline;}
+    .chip,.card,.contact-card,.status{border-color:#ccc;background:#fafafa;color:#111;}
+    .btn{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <span class="nav-mark">FYM</span>
+    <div class="nav-links">
+      <a href="#summary">Overview</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-print" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="hero-net" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <line x1="60" y1="80" x2="180" y2="60"></line>
+    <line x1="180" y1="60" x2="300" y2="120"></line>
+    <line x1="180" y1="60" x2="150" y2="180"></line>
+    <line x1="300" y1="120" x2="340" y2="220"></line>
+    <line x1="150" y1="180" x2="90" y2="260"></line>
+    <line x1="150" y1="180" x2="260" y2="240"></line>
+    <line x1="260" y1="240" x2="340" y2="220"></line>
+    <line x1="90" y1="260" x2="130" y2="340"></line>
+    <circle class="node pulse" cx="60" cy="80" r="4"></circle>
+    <circle class="node pulse d2" cx="180" cy="60" r="4"></circle>
+    <circle class="node pulse d3 amber" cx="300" cy="120" r="4"></circle>
+    <circle class="node pulse d4" cx="150" cy="180" r="4"></circle>
+    <circle class="node pulse d2" cx="340" cy="220" r="4"></circle>
+    <circle class="node pulse d3" cx="90" cy="260" r="4"></circle>
+    <circle class="node pulse d4 amber" cx="260" cy="240" r="4"></circle>
+    <circle class="node pulse" cx="130" cy="340" r="4"></circle>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">ICT &amp; Telecommunications Infrastructure</div>
+    <h1 class="name">Fitrisa Y<br>Mardjais Djoyo</h1>
+    <p class="role-line">Field-tested across QA/QC, BTS, maintenance, OLT and infrastructure leadership on major national fiber projects — now leading ICT operations on-site.</p>
+    <div class="status"><span class="dot"></span>Currently: <b>Team Leader On-Site, ICT &amp; Infrastructure</b> @ Sampoerna Kayoe · since Jan 2026</div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn primary">View experience</a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="summary" class="summary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Overview</div>
+      <div class="sec-title">Summary</div>
+    </div>
+    <p class="reveal"><b>A dedicated and versatile ICT &amp; Telecommunication professional</b> with proven experience spanning QA/QC, BTS, maintenance, OLT, and ICT infrastructure roles across major BAKTI FiberHome (Telkom &amp; Telkomsel) projects and the manufacturing industry. Proficient in NMS applications for monitoring and configuring network devices, with hands-on expertise in fiber optic installation, OLT configuration, and network troubleshooting — backed by a consistent track record of maintaining network stability and delivering quality results in both field and industrial settings.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Career path</div>
+      <div class="sec-title">Experience</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="job active reveal">
+        <div class="job-date">JAN 2026 — PRESENT</div>
+        <div class="job-title-row"><span class="job-title">Team Leader On Site, ICT &amp; Infrastructure</span><span class="badge">Active</span></div>
+        <div class="job-org">Sampoerna Kayoe</div>
+        <ul>
+          <li>Led ICT and infrastructure operations, overseeing network systems, hardware, and connectivity across company facilities.</li>
+          <li>Managed and coordinated the ICT team to ensure reliable and secure IT infrastructure and services.</li>
+          <li>Planned, implemented, and maintained network infrastructure including LAN, WAN, and server systems.</li>
+          <li>Handled end-to-end WiFi installation — access point placement, configuration, coverage optimization, and troubleshooting.</li>
+          <li>Delivered full CCTV system installation: camera mounting, cabling, DVR/NVR configuration, and remote monitoring setup.</li>
+          <li>Carried out in-factory fiber optic cable pulling, routing, splicing, and termination for high-speed internal connectivity.</li>
+          <li>Coordinated with vendors, contractors, and internal stakeholders on infrastructure projects and upgrades.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-date">APR 2025 — JUN 2025</div>
+        <div class="job-title-row"><span class="job-title">OLT Engineer</span></div>
+        <div class="job-org">Engineer On Site TFC</div>
+        <ul>
+          <li>Installed, configured, and troubleshot OLT devices across FTTH networks.</li>
+          <li>Monitored network performance and coordinated with technical teams to resolve connectivity issues.</li>
+          <li>Built strong working knowledge of OLT technology and fiber optic-based network systems.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-date">APR 2023 — 2024</div>
+        <div class="job-title-row"><span class="job-title">Supervisor Maintenance Engineer</span></div>
+        <div class="job-org">FiberHome — BAKTI Project</div>
+        <ul>
+          <li>Conducted routine maintenance and troubleshooting of telecommunication devices and network systems.</li>
+          <li>Ensured network stability and performance against company operational standards.</li>
+          <li>Monitored network devices and site status (TT) using NMS.</li>
+          <li>Coordinated with contractors, internal teams, and stakeholders across all project stages.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-date">JUL 2022 — APR 2023</div>
+        <div class="job-title-row"><span class="job-title">Supervisor BTS Engineer</span></div>
+        <div class="job-org">FiberHome — BAKTI Project</div>
+        <ul>
+          <li>Managed installation and configuration of Base Transceiver Stations (BTS).</li>
+          <li>Conducted site surveys and supervised field teams to keep projects on quality standard.</li>
+          <li>Monitored device and site status (OA) using NMS.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-date">OCT 2021 — JUL 2022</div>
+        <div class="job-title-row"><span class="job-title">Supervisor QA/QC</span></div>
+        <div class="job-org">FiberHome — BAKTI Project</div>
+        <ul>
+          <li>Supervised implementation of project quality standards per FiberHome and BAKTI requirements.</li>
+          <li>Conducted on-site inspections and internal audits of tower installation results.</li>
+          <li>Prepared quality reports and coordinated with technical teams to resolve field issues.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="job-date">JAN 2019 — MAY 2020</div>
+        <div class="job-title-row"><span class="job-title">Printing Production Staff</span></div>
+        <div class="job-org">Signature Banda Neira Clothing</div>
+        <ul>
+          <li>Supervised the printing production process to meet schedules and quality standards.</li>
+          <li>Checked raw materials and printing results, performed machine maintenance.</li>
+          <li>Maintained work efficiency and cleanliness across the production area.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Capabilities</div>
+      <div class="sec-title">Skills</div>
+    </div>
+    <div class="skill-groups reveal">
+      <div class="skill-group">
+        <h3>Technical</h3>
+        <div class="chips">
+          <span class="chip">Fiber Optic Installation &amp; Testing</span>
+          <span class="chip">OLT Configuration</span>
+          <span class="chip">Network Monitoring (NMS)</span>
+          <span class="chip">Network Troubleshooting</span>
+          <span class="chip">QA/QC</span>
+          <span class="chip">ICT Infrastructure Management</span>
+          <span class="chip">LAN / WAN</span>
+          <span class="chip">CCTV Systems</span>
+          <span class="chip">WiFi Deployment</span>
+          <span class="chip">Team Leadership</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Soft Skills</h3>
+        <div class="chips">
+          <span class="chip">Communication</span>
+          <span class="chip">Leadership</span>
+          <span class="chip">Team Coordination</span>
+          <span class="chip">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="details">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">Background</div>
+      <div class="sec-title">Certifications, education &amp; languages</div>
+    </div>
+    <div class="grid3 reveal">
+
+      <div class="card">
+        <h3>Certifications</h3>
+        <div class="cert-item">
+          <div class="t">RWID — Remote Worker Indonesia</div>
+          <div class="s">Python, MS Office, Excel, PowerPoint · 2023</div>
+        </div>
+        <div class="cert-item">
+          <div class="t">Pare Dise English Course</div>
+          <div class="s">Speaking, Pronunciation, Grammar · 2016</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="t">Bachelor's Degree, Economic Management</div>
+          <div class="s">IQRA Buru University</div>
+          <div class="y">Graduated 2025</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Languages</h3>
+        <div class="lang-item">
+          <div class="row"><span>Bahasa Indonesia</span><span>Native</span></div>
+          <div class="bars"><div class="bar on"></div><div class="bar on"></div><div class="bar on"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="row"><span>English</span><span>Good</span></div>
+          <div class="bars"><div class="bar on"></div><div class="bar on"></div><div class="bar"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="contact-title">Let's connect.</div>
+      <p class="contact-sub">Open to ICT, telecommunications, and infrastructure roles. Reach out directly below.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="k">Phone</div>
+          <div class="v"><a href="tel:+6282239109703">0822 3910 9703</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="k">Email</div>
+          <div class="v"><a href="mailto:djoyofitrisa@gmail.com">djoyofitrisa@gmail.com</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="k">Location</div>
+          <div class="v">Letwaru, Maluku, Indonesia</div>
+        </div>
+        <div class="contact-card">
+          <div class="k">LinkedIn</div>
+          <div class="v"><a href="https://www.linkedin.com/in/fitrisa-y-mardjais-djoyo6807a3146" target="_blank" rel="noopener">/in/fitrisa-y-mardjais-djoyo</a></div>
+        </div>
+      </div>
+      <div class="foot-status"><span class="dot"></span>connection status: open to opportunities</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  items.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
